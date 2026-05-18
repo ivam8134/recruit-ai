@@ -4,22 +4,20 @@
 
 <div class="container py-4">
 
-    <!-- Header -->
     <div class="results-header mb-4">
         <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
-                <h2 class="mb-1"><i class="fas fa-check-circle me-2 text-success"></i>Matching Complete</h2>
+                <h2 class="mb-1">Matching Complete</h2>
                 <p class="text-muted mb-0">
-                    CV: <strong>{{ filename }}</strong> &nbsp;|&nbsp;
-                    Language: <span class="badge bg-info">{{ cv_data.language | title }}</span> &nbsp;|&nbsp;
+                    File: <strong>{{ filename }}</strong> &nbsp;|&nbsp;
+                    Language: <span class="badge bg-secondary">{{ cv_data.language | title }}</span> &nbsp;|&nbsp;
                     Words: {{ cv_data.word_count }}
                 </p>
             </div>
-            <a href="/" class="btn-back"><i class="fas fa-arrow-left me-2"></i>New Search</a>
+            <a href="/" class="btn-back">New Search</a>
         </div>
     </div>
 
-    <!-- Stats Row -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
             <div class="stat-card">
@@ -30,7 +28,7 @@
         <div class="col-6 col-md-3">
             <div class="stat-card">
                 <div class="stat-value">{{ stats.avg_score }}%</div>
-                <div class="stat-label">Avg Score</div>
+                <div class="stat-label">Average Score</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
@@ -49,11 +47,10 @@
 
     <div class="row g-4">
 
-        <!-- Results List -->
         <div class="col-lg-8">
             <div class="results-card">
                 <div class="results-card-header">
-                    <i class="fas fa-list-ol me-2"></i>Job Recommendations ({{ results | length }})
+                    Job Recommendations ({{ results | length }})
                 </div>
                 <div class="results-card-body">
                     {% for job in results %}
@@ -63,17 +60,14 @@
                                 <span class="job-rank">#{{ job.rank }}</span>
                                 <span class="job-title">{{ job.job_title }}</span>
                             </div>
-                            <span class="badge badge-{{ job.match_badge }} match-badge">
+                            <span class="badge match-badge badge-{{ job.match_badge }}">
                                 {{ job.match_label }}
                             </span>
                         </div>
 
                         <p class="job-meta mb-2">
-                            <i class="fas fa-building me-1"></i>{{ job.company }} &nbsp;
-                            <i class="fas fa-map-marker-alt me-1"></i>{{ job.location }}
+                            {{ job.company }} — {{ job.location }}
                         </p>
-
-                        <p class="job-preview mb-3">{{ job.job_preview }}</p>
 
                         <div class="score-bars">
                             <div class="score-bar-row">
@@ -104,33 +98,27 @@
             </div>
         </div>
 
-        <!-- Sidebar Charts -->
         <div class="col-lg-4">
-
-            <!-- Top Scores Chart -->
             <div class="chart-card mb-4">
-                <div class="chart-card-header"><i class="fas fa-chart-bar me-2"></i>Top Match Scores</div>
+                <div class="chart-card-header">Top Match Scores</div>
                 <div class="chart-card-body">
                     <canvas id="barChart" height="220"></canvas>
                 </div>
             </div>
 
-            <!-- Distribution Chart -->
             <div class="chart-card mb-4">
-                <div class="chart-card-header"><i class="fas fa-chart-pie me-2"></i>Score Distribution</div>
+                <div class="chart-card-header">Score Distribution</div>
                 <div class="chart-card-body">
                     <canvas id="distChart" height="220"></canvas>
                 </div>
             </div>
 
-            <!-- CV Preview -->
             <div class="chart-card">
-                <div class="chart-card-header"><i class="fas fa-file-alt me-2"></i>CV Preview</div>
+                <div class="chart-card-header">CV Text Preview</div>
                 <div class="chart-card-body">
                     <p class="cv-preview-text">{{ cv_data.raw_text[:400] }}...</p>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
@@ -139,15 +127,13 @@
 const results = {{ results | tojson }};
 const distribution = {{ distribution | tojson }};
 
-// Bar Chart — Top 5
-const top5 = results.slice(0, 5);
 new Chart(document.getElementById('barChart'), {
     type: 'bar',
     data: {
-        labels: top5.map(r => r.job_title.substring(0, 15) + '...'),
+        labels: results.slice(0,5).map(r => r.job_title.substring(0,15)),
         datasets: [{
             label: 'Match %',
-            data: top5.map(r => r.combined_score),
+            data: results.slice(0,5).map(r => r.combined_score),
             backgroundColor: ['#00d4aa','#4a9eff','#ffd166','#ff9f43','#ee5a24'],
             borderRadius: 6
         }]
@@ -161,7 +147,6 @@ new Chart(document.getElementById('barChart'), {
     }
 });
 
-// Distribution Chart
 new Chart(document.getElementById('distChart'), {
     type: 'doughnut',
     data: {
