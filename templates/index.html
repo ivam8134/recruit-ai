@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}RecruitAI - Upload Your CV{% endblock %}
+{% block content %}
+
+<section class="hero-section">
+    <div class="container text-center">
+        <div class="hero-badge mb-3">
+            <i class="fas fa-robot me-2"></i>Powered by Multilingual BERT
+        </div>
+        <h1 class="hero-title">Smart Job Matching</h1>
+        <p class="hero-subtitle">
+            Upload your CV in <strong>Arabic or English</strong> — our AI finds the best matching jobs instantly.
+        </p>
+        <div class="row justify-content-center mt-3 mb-5">
+            <div class="col-4 col-md-3 stat-pill">
+                <i class="fas fa-language"></i> Multilingual
+            </div>
+            <div class="col-4 col-md-3 stat-pill">
+                <i class="fas fa-bolt"></i> Instant Results
+            </div>
+            <div class="col-4 col-md-3 stat-pill">
+                <i class="fas fa-chart-bar"></i> Scored & Ranked
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="upload-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="upload-card">
+                    <div class="upload-card-header">
+                        <i class="fas fa-file-upload me-2"></i>Upload Your CV
+                    </div>
+                    <div class="upload-card-body">
+                        <form action="/upload" method="POST" enctype="multipart/form-data" id="uploadForm">
+
+                            <div class="drop-zone" id="dropZone">
+                                <i class="fas fa-cloud-upload-alt drop-icon"></i>
+                                <p class="drop-text">Drag & Drop your CV here</p>
+                                <p class="drop-subtext">or click to browse</p>
+                                <p class="drop-formats">PDF, DOCX, TXT — Max 10MB</p>
+                                <input type="file" id="cv_file" name="cv_file" accept=".pdf,.docx,.txt" class="file-input" required>
+                            </div>
+
+                            <div id="filePreview" class="file-preview d-none">
+                                <i class="fas fa-file-alt me-2"></i>
+                                <span id="fileName">No file</span>
+                                <button type="button" onclick="clearFile()" class="btn-clear">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+
+                            <div class="mt-4">
+                                <label class="form-label text-light">Number of job recommendations</label>
+                                <input type="range" class="form-range" name="top_n" id="topN"
+                                       min="5" max="20" value="10" oninput="document.getElementById('topNVal').textContent = this.value">
+                                <div class="d-flex justify-content-between">
+                                    <small class="text-muted">5</small>
+                                    <span class="badge bg-primary" id="topNVal">10</span>
+                                    <small class="text-muted">20</small>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-upload mt-4" id="submitBtn">
+                                <i class="fas fa-search me-2"></i>Find Matching Jobs
+                            </button>
+
+                        </form>
+
+                        <div class="text-center mt-3">
+                            <a href="/demo" class="demo-link">
+                                <i class="fas fa-play me-1"></i>Try Demo (no upload needed)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h5>BERT Embeddings</h5>
+                    <p>Multilingual semantic understanding using sentence-transformers for accurate matching.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-language"></i></div>
+                    <h5>Arabic & English</h5>
+                    <p>Full support for Arabic and English CVs with automatic language detection.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h5>Visual Analytics</h5>
+                    <p>Score charts and match distribution to understand your fit at a glance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('cv_file');
+
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    fileInput.files = e.dataTransfer.files;
+    showFile(fileInput.files[0]);
+});
+fileInput.addEventListener('change', () => showFile(fileInput.files[0]));
+
+function showFile(file) {
+    if (!file) return;
+    document.getElementById('fileName').textContent = file.name;
+    document.getElementById('filePreview').classList.remove('d-none');
+    document.getElementById('dropZone').classList.add('d-none');
+}
+
+function clearFile() {
+    fileInput.value = '';
+    document.getElementById('filePreview').classList.add('d-none');
+    document.getElementById('dropZone').classList.remove('d-none');
+}
+
+document.getElementById('uploadForm').addEventListener('submit', function() {
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing CV...';
+    btn.disabled = true;
+});
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+Job Title,cleaned_text,Company,Location
+Machine Learning Engineer,"machine learning deep learning python tensorflow keras neural networks data science computer vision nlp model training deployment",TechCorp,Algiers
+Data Scientist,"data science python statistics machine learning pandas numpy scikit-learn data visualization sql analysis",DataInsights,Oran
+Software Engineer,"software development python java javascript rest api database sql git agile backend frontend full stack",SoftSolutions,Algiers
+DevOps Engineer,"devops docker kubernetes ci cd jenkins git linux cloud aws azure infrastructure automation deployment",CloudOps,Constantine
+Data Analyst,"data analysis excel sql python pandas visualization tableau power bi reporting business intelligence statistics",Analytics Co,Algiers
+NLP Engineer,"natural language processing nlp bert transformers text classification sentiment analysis python pytorch huggingface",AI Labs,Algiers
+Computer Vision Engineer,"computer vision image processing opencv deep learning cnn object detection classification pytorch tensorflow",VisionTech,Oran
+Backend Developer,"backend development python django flask rest api postgresql mongodb redis microservices docker",WebDev Inc,Algiers
+Frontend Developer,"frontend development javascript react vue html css responsive design ui ux figma bootstrap",UIStudio,Algiers
+AI Research Engineer,"artificial intelligence research deep learning reinforcement learning publications pytorch python mathematics",Research Hub,Constantine
+Database Administrator,"database administration sql postgresql mysql oracle performance tuning backup recovery replication indexing",DataBase Co,Algiers
+Cybersecurity Analyst,"cybersecurity network security penetration testing ethical hacking firewalls encryption linux python scripting",SecureNet,Oran
+Mobile Developer,"mobile development android ios react native flutter java kotlin swift app development",MobileFirst,Algiers
+Cloud Architect,"cloud architecture aws azure gcp infrastructure terraform kubernetes microservices distributed systems",CloudArch,Algiers
+Business Intelligence Analyst,"business intelligence bi dashboards kpi reporting data warehousing etl sql tableau power bi analytics",BI Solutions,Constantine
+Project Manager,"project management agile scrum kanban jira leadership communication stakeholders planning risk management",ManageIT,Algiers
+Product Manager,"product management roadmap user stories requirements analysis market research wireframes agile collaboration",ProductLab,Oran
+Systems Administrator,"system administration linux windows server active directory networking troubleshooting bash scripting monitoring",SysAdmin Co,Algiers
+Embedded Systems Engineer,"embedded systems c c++ microcontrollers firmware rtos arm assembly electronics hardware programming",EmbedTech,Constantine
+Blockchain Developer,"blockchain ethereum solidity smart contracts web3 defi cryptocurrency distributed ledger nft",ChainWorks,Algiers
+مهندس بيانات,"تحليل البيانات بايثون تعلم الآلة قواعد البيانات إحصاء برمجة",شركة التقنية,الجزائر
+مطور ويب,"تطوير الويب جافاسكريبت ريأكت تصميم واجهات برمجة",تقنيات الويب,وهران
+مهندس ذكاء اصطناعي,"ذكاء اصطناعي تعلم عميق معالجة لغة طبيعية نماذج ذكاء اصطناعي",مختبر الذكاء,قسنطينة
