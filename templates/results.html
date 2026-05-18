@@ -9,8 +9,8 @@
             <div>
                 <h2 class="mb-1">Matching Complete</h2>
                 <p class="text-muted mb-0">
-                    File: <strong>{{ filename }}</strong> &nbsp;|&nbsp;
-                    Language: <span class="badge bg-secondary">{{ cv_data.language | title }}</span> &nbsp;|&nbsp;
+                    CV: <strong>{{ filename }}</strong> &nbsp;|&nbsp;
+                    Language: <span class="badge bg-info">{{ cv_data.language | title }}</span> &nbsp;|&nbsp;
                     Words: {{ cv_data.word_count }}
                 </p>
             </div>
@@ -28,7 +28,7 @@
         <div class="col-6 col-md-3">
             <div class="stat-card">
                 <div class="stat-value">{{ stats.avg_score }}%</div>
-                <div class="stat-label">Average Score</div>
+                <div class="stat-label">Avg Score</div>
             </div>
         </div>
         <div class="col-6 col-md-3">
@@ -60,7 +60,7 @@
                                 <span class="job-rank">#{{ job.rank }}</span>
                                 <span class="job-title">{{ job.job_title }}</span>
                             </div>
-                            <span class="badge match-badge badge-{{ job.match_badge }}">
+                            <span class="badge badge-{{ job.match_badge }} match-badge">
                                 {{ job.match_label }}
                             </span>
                         </div>
@@ -68,6 +68,8 @@
                         <p class="job-meta mb-2">
                             {{ job.company }} — {{ job.location }}
                         </p>
+
+                        <p class="job-preview mb-3">{{ job.job_preview }}</p>
 
                         <div class="score-bars">
                             <div class="score-bar-row">
@@ -99,6 +101,7 @@
         </div>
 
         <div class="col-lg-4">
+
             <div class="chart-card mb-4">
                 <div class="chart-card-header">Top Match Scores</div>
                 <div class="chart-card-body">
@@ -114,26 +117,31 @@
             </div>
 
             <div class="chart-card">
-                <div class="chart-card-header">CV Text Preview</div>
+                <div class="chart-card-header">CV Preview</div>
                 <div class="chart-card-body">
                     <p class="cv-preview-text">{{ cv_data.raw_text[:400] }}...</p>
                 </div>
             </div>
+
         </div>
     </div>
 </div>
 
+{% endblock %}
+
+{% block extra_js %}
 <script>
 const results = {{ results | tojson }};
 const distribution = {{ distribution | tojson }};
 
+const top5 = results.slice(0, 5);
 new Chart(document.getElementById('barChart'), {
     type: 'bar',
     data: {
-        labels: results.slice(0,5).map(r => r.job_title.substring(0,15)),
+        labels: top5.map(r => r.job_title.substring(0, 15) + '...'),
         datasets: [{
             label: 'Match %',
-            data: results.slice(0,5).map(r => r.combined_score),
+            data: top5.map(r => r.combined_score),
             backgroundColor: ['#00d4aa','#4a9eff','#ffd166','#ff9f43','#ee5a24'],
             borderRadius: 6
         }]
