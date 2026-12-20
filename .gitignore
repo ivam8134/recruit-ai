@@ -1,9 +1,8 @@
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+.venv/
+venv/
 uploads/
 models/
 .env
-*.zip
-venv/
-.venv/
+.DS_Store

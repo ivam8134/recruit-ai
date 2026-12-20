@@ -7,7 +7,7 @@ from recommendation_engine import get_recommendations, get_score_distribution
 from ranking import enrich_results, get_summary_stats
 
 app = Flask(__name__)
-app.secret_key = 'nlp-recruitment-secret-2024'
+app.secret_key = os.environ.get('SECRET_KEY') or os.urandom(24)
 app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024  # 10MB
 
